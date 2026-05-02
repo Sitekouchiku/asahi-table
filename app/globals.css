@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+/* v4では :root 変数をこのように定義します */
+@theme {
+  --color-asahi-orange: #ff7e5f;
+  --color-asahi-yellow: #feb47b;
+  --color-asahi-red: #d64545;
+  --color-asahi-bg: #fffaf0;
+  --color-asahi-text: #2d2d2d;
+}
+
+/* 基本スタイルの設定 */
+@layer base {
+  body {
+    background-color: var(--color-asahi-bg);
+    color: var(--color-asahi-text);
+    /* 朝日のグラデーション */
+    background-image: radial-gradient(circle at 50% -20%, var(--color-asahi-yellow) 0%, transparent 40%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-bold; /* これでエラーが出なくなります */
+    color: var(--color-asahi-red);
+    border-left: 4px solid var(--color-asahi-orange);
+    padding-left: 0.75rem;
+    line-height: 1.4;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+  }
+}
+
+/* コンポーネントの設定 */
+@layer components {
+  .btn-asahi {
+    @apply px-6 py-2 rounded-full font-bold text-white shadow-lg transition-transform active:scale-95 inline-block;
+    background: linear-gradient(135deg, var(--color-asahi-orange), var(--color-asahi-yellow));
+  }
+
+  .card-asahi {
+    @apply bg-white border-t-4 p-6 shadow-md rounded-sm;
+    border-top-color: var(--color-asahi-orange);
+  }
+}
